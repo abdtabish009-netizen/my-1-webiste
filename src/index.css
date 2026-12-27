@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F6EFE2;
+  --color-cream-light: #FCF9F2;
+  --color-cream-dark: #E8DEC9;
+  --color-espresso: #22140F;
+  --color-walnut: #341E16;
+  --color-umber: #5E3F31;
+  --color-cherry: #C8232C;
+  --color-cherry-dark: #A01921;
+  --color-tangerine: #E45E1B;
+  --color-mustard: #D99126;
+
+  --font-display: "Antonio", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F6EFE2;
+    color: #2B1810;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button {
+      cursor: none;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle vintage paper grain overlay without impacting WebGL */
+.diner-paper-texture {
+  background-image:
+    radial-gradient(rgba(43, 24, 16, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(200, 35, 44, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Classic 1980s diner checkerboard divider strip */
+.diner-checker-strip {
+  height: 14px;
+  background-image:
+    linear-gradient(45deg, #22140F 25%, transparent 25%),
+    linear-gradient(-45deg, #22140F 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #22140F 75%),
+    linear-gradient(-45deg, transparent 75%, #22140F 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+  background-color: #F6EFE2;
+  opacity: 0.92;
+}
+
+.diner-checker-cherry {
+  height: 12px;
+  background-image:
+    linear-gradient(45deg, #C8232C 25%, transparent 25%),
+    linear-gradient(-45deg, #C8232C 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #C8232C 75%),
+    linear-gradient(-45deg, transparent 75%, #C8232C 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-color: #FCF9F2;
+}
+
+/* Authentic retro neon sign typography */
+.neon-sign-red {
+  color: #FFEBE5;
+  text-shadow:
+    0 0 6px rgba(255, 110, 74, 0.9),
+    0 0 18px rgba(200, 35, 44, 0.85),
+    0 0 38px rgba(200, 35, 44, 0.55);
+}
+
+.neon-sign-orange {
+  color: #FFF4DF;
+  text-shadow:
+    0 0 6px rgba(255, 180, 92, 0.9),
+    0 0 18px rgba(228, 94, 27, 0.82),
+    0 0 34px rgba(228, 94, 27, 0.45);
+}
+
+.neon-border-tube {
+  box-shadow:
+    0 0 12px rgba(228, 94, 27, 0.45),
+    inset 0 0 12px rgba(200, 35, 44, 0.22);
+}
+
+@keyframes neonHum {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.72;
+  }
+}
+
+.animate-neon-flicker {
+  animation: neonHum 7.5s infinite;
+}
+
+@keyframes slowFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-slow-float {
+  animation: slowFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Vintage 1980s diner sunburst backdrop for spotlights */
+.diner-sunburst {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    rgba(228, 94, 27, 0.09) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+}
+
+/* Authentic perforated diner stub ticket notch */
+.diner-ticket-card {
+  position: relative;
+  background-image:
+    radial-gradient(circle at 0 50%, transparent 10px, #FCF9F2 10.5px),
+    radial-gradient(circle at 100% 50%, transparent 10px, #FCF9F2 10.5px);
+}
+
+/* Subtle glossy metallic gold/red hairline sheen */
+.diner-chrome-divider {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #D99126 18%,
+    #C8232C 50%,
+    #E45E1B 82%,
+    transparent 100%
+  );
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 64s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-neon-flicker,
+  .animate-slow-float,
+  .animate-marquee,
+  .animate-slow-spin {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

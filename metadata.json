@@ -1,0 +1,6 @@
+{
+  "name": "RETRO BITE",
+  "description": "Old school taste, new school experience. A retro 1980s American diner reimagined with interactive 3D food visuals, handcrafted smash burgers, crispy fries, shakes, and instant online & WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
